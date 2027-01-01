@@ -115,17 +115,22 @@
 
   /* Wooden table rim + lush woven jade felt (Tencent Happy Mahjong aesthetic) */
   .table-shell {
-    position: relative;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    width: 100vw;
+    height: 100vh;
     width: 100dvw;
     height: 100dvh;
     background:
       repeating-linear-gradient(45deg, rgba(255,255,255,0.014) 0px, rgba(255,255,255,0.014) 2px, transparent 2px, transparent 6px),
-      radial-gradient(ellipse 78% 68% at 50% 44%, rgba(32, 168, 128, 0.48) 0%, rgba(11, 82, 63, 0.18) 58%, rgba(3, 20, 15, 0.90) 100%),
+      radial-gradient(ellipse 84% 76% at 50% 44%, rgba(32, 168, 128, 0.48) 0%, rgba(11, 82, 63, 0.18) 60%, rgba(3, 20, 15, 0.90) 100%),
       linear-gradient(155deg, var(--felt-hi), var(--felt-mid) 56%, var(--felt-lo));
     display: grid;
-    grid-template-rows: 38px 1fr auto;
-    padding: 8px 12px 10px;
-    gap: 6px;
+    grid-template-rows: clamp(38px, 4.4vh, 56px) 1fr auto;
+    padding: clamp(6px, 0.9vh, 14px) clamp(8px, 1vw, 18px) clamp(8px, 1.1vh, 16px);
+    gap: clamp(6px, 0.8vh, 12px);
     box-shadow: inset 0 0 0 7px var(--wood-1), inset 0 0 0 9px var(--gold-dim);
   }
 
@@ -209,19 +214,21 @@
   }
   .ctrl-btn:active { transform: scale(0.95); }
 
-  /* Arena: wide balanced table matching L8 & 2K/3K widescreens edge-to-edge */
+  /* Arena: TRUE edge-to-edge fill at any landscape resolution (1080p / 2K / L8 3K / 4K) */
   .arena {
-    width: min(2160px, 98vw);
-    margin: 0 auto;
+    width: 100%;
+    height: 100%;
+    margin: 0;
     display: grid;
-    grid-template-columns: clamp(190px, 15vw, 310px) 1fr clamp(190px, 15vw, 310px);
+    grid-template-columns: clamp(190px, 16.5vw, 440px) 1fr clamp(190px, 16.5vw, 440px);
     grid-template-rows: auto 1fr;
     grid-template-areas:
       "left top right"
       "left center right";
-    gap: clamp(8px, 0.9vw, 16px);
+    gap: clamp(8px, 0.9vw, 18px);
     min-height: 0;
-    padding: 0 4px;
+    min-width: 0;
+    padding: 0 2px;
   }
 
   .seat-card {
@@ -283,8 +290,8 @@
     overflow: visible;
   }
   .seat-top .tile-back {
-    width: clamp(20px, 1.8vw, 28px);
-    height: clamp(28px, 2.5vw, 38px);
+    width: clamp(20px, min(1.9vw, 3.6vh), 48px);
+    height: clamp(28px, min(2.6vw, 5.0vh), 66px);
   }
   .seat-top .melds-strip {
     justify-content: center;
@@ -399,8 +406,8 @@
     justify-content: center;
   }
   .tile-back {
-    width: clamp(24px, 2.2vw, 34px);
-    height: clamp(34px, 3vw, 46px);
+    width: clamp(24px, min(2.2vw, 4.0vh), 54px);
+    height: clamp(34px, min(3.0vw, 5.6vh), 74px);
     border-radius: 5px;
     background: linear-gradient(155deg, #2ea87e, #12563e);
     border: 1.5px solid #a6f2d8;
@@ -414,15 +421,15 @@
     flex-wrap: wrap;
     justify-content: center;
     align-content: flex-start;
-    gap: 4px;
+    gap: clamp(4px, 0.35vw, 8px);
     width: 100%;
     flex-shrink: 0;
     overflow: visible;
   }
   .seat-left .tile-back,
   .seat-right .tile-back {
-    width: clamp(20px, min(2.1vw, 3.1vh), 32px);
-    height: clamp(28px, min(2.9vw, 4.3vh), 44px);
+    width: clamp(22px, min(2.3vw, 4.2vh), 54px);
+    height: clamp(30px, min(3.2vw, 5.8vh), 74px);
     border-radius: 5px;
     box-shadow: 0 2px 0 #0a3626, 0 3px 6px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.28);
   }
@@ -662,32 +669,32 @@
   }
 
   .tile.sm {
-    width: clamp(30px, min(3.4vw, 4.9vh), 52px);
-    height: clamp(42px, min(4.7vw, 6.8vh), 72px);
+    width: clamp(28px, min(3.4vw, 5.8vh), 82px);
+    height: clamp(38px, min(4.7vw, 8.0vh), 114px);
     border-radius: 6px;
     border-width: 1.5px;
     box-shadow: 0 2px 0 #b19e7a, 0 3px 0 var(--tile-base), 0 5px 8px rgba(0,0,0,0.34);
   }
 
   .tile.xs {
-    width: clamp(24px, min(2.3vw, 3.5vh), 36px);
-    height: clamp(33px, min(3.2vw, 4.8vh), 50px);
+    width: clamp(24px, min(2.5vw, 4.2vh), 62px);
+    height: clamp(33px, min(3.5vw, 5.8vh), 86px);
     border-radius: 5px;
     border-width: 1px;
     box-shadow: 0 2px 0 #b19e7a, 0 3px 0 var(--tile-base);
   }
 
   .tile.md {
-    width: clamp(60px, 5.4vw, 82px);
-    height: clamp(82px, 7.4vw, 112px);
+    width: clamp(56px, min(5.4vw, 9.6vh), 124px);
+    height: clamp(78px, min(7.5vw, 13.4vh), 172px);
     border-radius: 10px;
     box-shadow: 0 4px 0 #b19e7a, 0 7px 0 var(--tile-base), 0 12px 22px rgba(0,0,0,0.48);
   }
 
-  /* HUGE touch-friendly hand tiles */
+  /* HUGE touch-friendly hand tiles scaling edge-to-edge on 1080p / 2K / L8 3K / 4K */
   .tile.hand {
-    width: clamp(60px, 6.4vw, 102px);
-    height: clamp(84px, 8.9vw, 140px);
+    width: clamp(54px, min(6.2vw, 12.2vh), 166px);
+    height: clamp(76px, min(8.6vw, 17vh), 232px);
     border-radius: 12px;
     border-width: 2px;
     box-shadow: 0 4px 0 #b5a27d, 0 8px 0 var(--tile-base), 0 14px 24px rgba(0,0,0,0.52);
@@ -729,10 +736,10 @@
     cursor: not-allowed;
   }
 
-  /* Bottom player dock */
+  /* Bottom player dock: full-width edge-to-edge */
   .self-zone {
-    width: min(2160px, 98vw);
-    margin: 0 auto;
+    width: 100%;
+    margin: 0;
     position: relative;
     z-index: 18;
     display: flex;
@@ -781,12 +788,12 @@
   }
 
   .hand-tray {
-    min-height: clamp(104px, 10.6vw, 152px);
+    min-height: clamp(104px, min(10.6vw, 19.5vh), 268px);
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    gap: clamp(3px, 0.42vw, 7px);
-    padding: 16px 8px 12px;
+    gap: clamp(3px, 0.45vw, 12px);
+    padding: clamp(12px, 1.4vh, 22px) clamp(8px, 1vw, 18px) clamp(10px, 1.2vh, 18px);
     border-radius: 18px;
     background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.38));
     border: 1px solid rgba(241, 207, 130, 0.18);
