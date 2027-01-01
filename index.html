@@ -128,7 +128,7 @@
       radial-gradient(ellipse 84% 76% at 50% 44%, rgba(32, 168, 128, 0.48) 0%, rgba(11, 82, 63, 0.18) 60%, rgba(3, 20, 15, 0.90) 100%),
       linear-gradient(155deg, var(--felt-hi), var(--felt-mid) 56%, var(--felt-lo));
     display: grid;
-    grid-template-rows: clamp(48px, 5.4vh, 72px) 1fr auto;
+    grid-template-rows: clamp(54px, 6.2vh, 84px) 1fr auto;
     padding: clamp(8px, 1vh, 16px) clamp(10px, 1vw, 18px) clamp(8px, 1.1vh, 16px);
     gap: clamp(6px, 0.8vh, 12px);
     box-shadow: inset 0 0 0 7px var(--wood-1), inset 0 0 0 9px var(--gold-dim);
@@ -150,14 +150,14 @@
   }
 
   .brand-pill {
-    font-size: clamp(16px, 1.35vw, 24px);
+    font-size: clamp(19px, 1.65vw, 30px);
     font-weight: 900;
     letter-spacing: 1.5px;
     color: var(--gold);
     background: rgba(0, 0, 0, 0.34);
     border: 1.5px solid var(--gold-dim);
     border-radius: 999px;
-    padding: 5px 18px;
+    padding: 6px 22px;
     white-space: nowrap;
   }
 
@@ -206,18 +206,18 @@
   }
   .swap-bar.show { display: flex; }
   .swap-title {
-    font-size: clamp(16px, 1.35vw, 23px);
+    font-size: clamp(19px, 1.6vw, 28px);
     font-weight: 900;
     color: var(--gold);
   }
   .swap-dir {
-    font-size: clamp(13px, 1.05vw, 18px);
+    font-size: clamp(15px, 1.25vw, 22px);
     font-weight: 800;
     color: var(--active);
     background: rgba(71, 245, 184, 0.14);
     border: 1px solid rgba(71, 245, 184, 0.45);
     border-radius: 999px;
-    padding: 3px 12px;
+    padding: 4px 14px;
   }
   .swap-btn {
     border: 1.5px solid var(--gold-dim);
@@ -244,14 +244,14 @@
     display: none;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
-    padding: 6px 16px;
-    border-radius: 14px;
-    background: rgba(20, 12, 4, 0.88);
-    border: 1.5px solid rgba(255, 212, 59, 0.7);
+    padding: 8px 20px;
+    border-radius: 16px;
+    background: rgba(20, 12, 4, 0.90);
+    border: 1.5px solid rgba(255, 212, 59, 0.72);
     color: #ffe066;
-    font-size: clamp(13px, 1.1vw, 19px);
+    font-size: clamp(16px, 1.4vw, 24px);
     font-weight: 800;
     box-shadow: 0 8px 22px rgba(0,0,0,0.45);
     margin: 0 auto;
@@ -281,13 +281,13 @@
     position: absolute;
     top: 3px;
     left: 4px;
-    font-size: clamp(12px, 1vw, 17px);
+    font-size: clamp(15px, 1.25vw, 22px);
     font-weight: 900;
     color: #fff;
     background: #1c7ed6;
-    border-radius: 5px;
-    padding: 1px 6px;
-    line-height: 1.25;
+    border-radius: 6px;
+    padding: 2px 7px;
+    line-height: 1.2;
     z-index: 4;
   }
   .tile.hand.can-ting::before {
@@ -295,13 +295,13 @@
     position: absolute;
     top: 3px;
     left: 4px;
-    font-size: clamp(12px, 1vw, 17px);
+    font-size: clamp(15px, 1.25vw, 22px);
     font-weight: 900;
     color: #1c1f1d;
     background: #ffd43b;
-    border-radius: 5px;
-    padding: 1px 6px;
-    line-height: 1.25;
+    border-radius: 6px;
+    padding: 2px 7px;
+    line-height: 1.2;
     z-index: 4;
     box-shadow: 0 2px 6px rgba(255, 212, 59, 0.5);
   }
@@ -310,13 +310,13 @@
     position: absolute;
     top: 3px;
     left: 4px;
-    font-size: clamp(11px, 0.9vw, 15px);
+    font-size: clamp(14px, 1.15vw, 20px);
     font-weight: 900;
     color: #d3f9d8;
     background: rgba(18, 92, 62, 0.92);
     border: 1px solid rgba(99, 230, 190, 0.55);
-    border-radius: 5px;
-    padding: 1px 5px;
+    border-radius: 6px;
+    padding: 2px 6px;
     line-height: 1.2;
     z-index: 3;
   }
@@ -331,8 +331,8 @@
     background: rgba(0, 0, 0, 0.42);
     color: var(--gold);
     border-radius: 999px;
-    padding: 4px 14px;
-    font-size: clamp(13px, 1.05vw, 18px);
+    padding: 5px 16px;
+    font-size: clamp(15px, 1.3vw, 22px);
     font-weight: 800;
     cursor: pointer;
     white-space: nowrap;
@@ -364,19 +364,19 @@
     box-shadow: 0 0 14px rgba(241, 207, 130, 0.4);
   }
   .round-pill {
-    font-size: clamp(14px, 1.15vw, 20px);
+    font-size: clamp(16px, 1.4vw, 25px);
     font-weight: 800;
     color: var(--active);
     background: rgba(0, 0, 0, 0.34);
     border: 1.5px solid rgba(71, 245, 184, 0.35);
     border-radius: 999px;
-    padding: 5px 14px;
+    padding: 6px 18px;
     white-space: nowrap;
   }
 
   .controls {
     display: flex;
-    gap: 10px;
+    gap: 12px;
   }
 
   .ctrl-btn {
@@ -384,8 +384,8 @@
     background: rgba(0, 0, 0, 0.36);
     color: var(--text);
     border-radius: 999px;
-    padding: 6px 16px;
-    font-size: clamp(14px, 1.15vw, 20px);
+    padding: 7px 18px;
+    font-size: clamp(16px, 1.4vw, 25px);
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
@@ -437,9 +437,9 @@
     right: -10px;
     background: linear-gradient(135deg, #f76707, #d9480f);
     color: #fff;
-    font-size: clamp(13px, 1.1vw, 18px);
+    font-size: clamp(15px, 1.35vw, 23px);
     font-weight: 900;
-    padding: 3px 10px;
+    padding: 4px 12px;
     border-radius: 999px;
     border: 1.5px solid var(--gold);
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
@@ -455,9 +455,9 @@
     justify-content: center;
     background: linear-gradient(135deg, #ffe066, #d97706);
     color: #2b1804;
-    font-size: clamp(12px, 1vw, 17px);
+    font-size: clamp(14px, 1.25vw, 22px);
     font-weight: 900;
-    padding: 1px 8px;
+    padding: 2px 10px;
     border-radius: 999px;
     border: 1.5px solid #fff3bf;
     box-shadow: 0 2px 8px rgba(255, 212, 59, 0.55);
@@ -536,23 +536,23 @@
   .av-3 { background: linear-gradient(135deg, #d97706, #78350f); }
 
   .seat-name {
-    font-size: clamp(17px, 1.45vw, 26px);
+    font-size: clamp(20px, 1.75vw, 32px);
     font-weight: 800;
     color: #fff;
     line-height: 1.15;
   }
 
   .seat-score {
-    font-size: clamp(15px, 1.3vw, 23px);
+    font-size: clamp(18px, 1.6vw, 28px);
     font-weight: 800;
     color: var(--gold);
   }
 
   .que-badge {
     display: inline-block;
-    font-size: clamp(13px, 1.05vw, 18px);
+    font-size: clamp(15px, 1.3vw, 23px);
     font-weight: 900;
-    padding: 3px 10px;
+    padding: 4px 12px;
     border-radius: 999px;
     color: #fff;
     letter-spacing: 0.5px;
@@ -567,9 +567,9 @@
     z-index: 35;
     background: #fffaf0;
     color: #1d2420;
-    font-size: clamp(15px, 1.3vw, 22px);
+    font-size: clamp(18px, 1.55vw, 27px);
     font-weight: 800;
-    padding: 8px 14px;
+    padding: 10px 16px;
     border-radius: 12px;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
     border: 1.5px solid var(--gold);
@@ -921,13 +921,13 @@
     position: absolute;
     top: 3px;
     right: 4px;
-    font-size: clamp(13px, 1.05vw, 18px);
+    font-size: clamp(15px, 1.25vw, 22px);
     font-weight: 900;
     color: #fff;
     background: #e8590c;
-    border-radius: 5px;
-    padding: 1px 6px;
-    line-height: 1.25;
+    border-radius: 6px;
+    padding: 2px 7px;
+    line-height: 1.2;
   }
 
   .tile.hand.dimmed {
@@ -972,15 +972,15 @@
     display: none;
     background: linear-gradient(135deg, #f59f00, #d9480f);
     color: #fff;
-    font-size: clamp(14px, 1.15vw, 20px);
+    font-size: clamp(16px, 1.4vw, 24px);
     font-weight: 900;
-    padding: 3px 12px;
+    padding: 4px 14px;
     border-radius: 999px;
   }
   .ting-pill.show { display: inline-block; }
 
   .turn-tip {
-    font-size: clamp(16px, 1.45vw, 25px);
+    font-size: clamp(20px, 1.75vw, 31px);
     font-weight: 800;
     color: var(--gold);
     text-shadow: 0 2px 6px rgba(0,0,0,0.45);
@@ -1058,7 +1058,7 @@
   .dingque-bar.show { display: flex; }
 
   .dq-label {
-    font-size: clamp(18px, 1.5vw, 26px);
+    font-size: clamp(21px, 1.8vw, 30px);
     font-weight: 800;
     color: var(--gold);
     white-space: nowrap;
@@ -1425,7 +1425,7 @@
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <span class="que-badge que-none" id="que-3">定缺中</span>
-        <span style="font-size:clamp(13px, 1.05vw, 18px);font-weight:700;color:var(--sub);" id="count-3">13张</span>
+        <span style="font-size:clamp(16px, 1.3vw, 23px);font-weight:700;color:var(--sub);" id="count-3">13张</span>
       </div>
       <div class="back-and-melds">
         <div class="back-row" id="back-3"></div>
@@ -1473,7 +1473,7 @@
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <span class="que-badge que-none" id="que-1">定缺中</span>
-        <span style="font-size:clamp(13px, 1.05vw, 18px);font-weight:700;color:var(--sub);" id="count-1">13张</span>
+        <span style="font-size:clamp(16px, 1.3vw, 23px);font-weight:700;color:var(--sub);" id="count-1">13张</span>
       </div>
       <div class="back-and-melds">
         <div class="melds-strip" id="melds-1"></div>
@@ -2202,6 +2202,7 @@
     for (let p = 1; p < 4; p++) queSuits[p] = leastSuit(hands[p]);
     document.getElementById("dingQueBar").classList.remove("show");
     roundLog.push(`定缺完成：我缺${SUIT_NAME[queSuits[0]]} · X来缺${SUIT_NAME[queSuits[1]]} · X界缺${SUIT_NAME[queSuits[2]]} · X氪缺${SUIT_NAME[queSuits[3]]}｜本局庄家：${PLAYERS[dealer].name}${dealerStreak > 1 ? `（连庄×${dealerStreak}）` : ""}`);
+    setTip(dealer === 0 ? "你是庄家，先请出牌" : `等待庄家 ${PLAYERS[dealer].name} 先出牌`);
     turn = dealer;
     beginDraw(dealer);
   }
