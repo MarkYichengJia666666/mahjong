@@ -128,8 +128,8 @@
       radial-gradient(ellipse 84% 76% at 50% 44%, rgba(32, 168, 128, 0.48) 0%, rgba(11, 82, 63, 0.18) 60%, rgba(3, 20, 15, 0.90) 100%),
       linear-gradient(155deg, var(--felt-hi), var(--felt-mid) 56%, var(--felt-lo));
     display: grid;
-    grid-template-rows: clamp(38px, 4.4vh, 56px) 1fr auto;
-    padding: clamp(6px, 0.9vh, 14px) clamp(8px, 1vw, 18px) clamp(8px, 1.1vh, 16px);
+    grid-template-rows: clamp(48px, 5.4vh, 72px) 1fr auto;
+    padding: clamp(8px, 1vh, 16px) clamp(10px, 1vw, 18px) clamp(8px, 1.1vh, 16px);
     gap: clamp(6px, 0.8vh, 12px);
     box-shadow: inset 0 0 0 7px var(--wood-1), inset 0 0 0 9px var(--gold-dim);
   }
@@ -150,14 +150,14 @@
   }
 
   .brand-pill {
-    font-size: 15px;
+    font-size: clamp(16px, 1.35vw, 24px);
     font-weight: 900;
     letter-spacing: 1.5px;
     color: var(--gold);
     background: rgba(0, 0, 0, 0.34);
-    border: 1px solid var(--gold-dim);
+    border: 1.5px solid var(--gold-dim);
     border-radius: 999px;
-    padding: 3px 14px;
+    padding: 5px 18px;
     white-space: nowrap;
   }
 
@@ -186,28 +186,28 @@
     box-shadow: 0 0 14px rgba(241, 207, 130, 0.4);
   }
   .round-pill {
-    font-size: 12px;
+    font-size: clamp(14px, 1.15vw, 20px);
     font-weight: 800;
     color: var(--active);
     background: rgba(0, 0, 0, 0.34);
-    border: 1px solid rgba(71, 245, 184, 0.35);
+    border: 1.5px solid rgba(71, 245, 184, 0.35);
     border-radius: 999px;
-    padding: 3px 10px;
+    padding: 5px 14px;
     white-space: nowrap;
   }
 
   .controls {
     display: flex;
-    gap: 7px;
+    gap: 10px;
   }
 
   .ctrl-btn {
-    border: 1px solid var(--gold-dim);
+    border: 1.5px solid var(--gold-dim);
     background: rgba(0, 0, 0, 0.36);
     color: var(--text);
     border-radius: 999px;
-    padding: 4px 12px;
-    font-size: 12px;
+    padding: 6px 16px;
+    font-size: clamp(14px, 1.15vw, 20px);
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
@@ -255,13 +255,13 @@
 
   .won-stamp {
     position: absolute;
-    top: -8px;
-    right: -8px;
+    top: -10px;
+    right: -10px;
     background: linear-gradient(135deg, #f76707, #d9480f);
     color: #fff;
-    font-size: 11px;
+    font-size: clamp(13px, 1.1vw, 18px);
     font-weight: 900;
-    padding: 2px 8px;
+    padding: 3px 10px;
     border-radius: 999px;
     border: 1.5px solid var(--gold);
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
@@ -323,39 +323,39 @@
   }
 
   .avatar {
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
+    width: clamp(34px, 2.8vw, 48px);
+    height: clamp(34px, 2.8vw, 48px);
+    border-radius: 11px;
     display: grid;
     place-items: center;
-    font-size: 14px;
+    font-size: clamp(16px, 1.3vw, 24px);
     font-weight: 900;
     color: #fff;
     flex-shrink: 0;
   }
-  .av-0 { background: linear-gradient(135deg, #1b8a60, #0d5037); border: 1.5px solid var(--gold); color: var(--gold); }
+  .av-0 { background: linear-gradient(135deg, #1b8a60, #0d5037); border: 1.5px solid var(--gold); color: var(--gold); width: auto; min-width: clamp(56px, 4.4vw, 78px); padding: 0 12px; white-space: nowrap; }
   .av-1 { background: linear-gradient(135deg, #2b6cb0, #1a365d); }
   .av-2 { background: linear-gradient(135deg, #c92a2a, #741515); }
   .av-3 { background: linear-gradient(135deg, #d97706, #78350f); }
 
   .seat-name {
-    font-size: 15px;
+    font-size: clamp(17px, 1.45vw, 26px);
     font-weight: 800;
     color: #fff;
-    line-height: 1.1;
+    line-height: 1.15;
   }
 
   .seat-score {
-    font-size: 13px;
+    font-size: clamp(15px, 1.3vw, 23px);
     font-weight: 800;
     color: var(--gold);
   }
 
   .que-badge {
     display: inline-block;
-    font-size: 11px;
+    font-size: clamp(13px, 1.05vw, 18px);
     font-weight: 900;
-    padding: 2px 7px;
+    padding: 3px 10px;
     border-radius: 999px;
     color: #fff;
     letter-spacing: 0.5px;
@@ -370,9 +370,9 @@
     z-index: 35;
     background: #fffaf0;
     color: #1d2420;
-    font-size: 13px;
+    font-size: clamp(15px, 1.3vw, 22px);
     font-weight: 800;
-    padding: 6px 11px;
+    padding: 8px 14px;
     border-radius: 12px;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
     border: 1.5px solid var(--gold);
@@ -526,8 +526,8 @@
   /* Classic physical 4-slot Sichuan Mahjong DingQue Box (定缺盒) */
   .que-compass {
     display: grid;
-    grid-template-columns: repeat(3, 44px);
-    grid-template-rows: repeat(3, 44px);
+    grid-template-columns: repeat(3, clamp(48px, 3.8vw, 68px));
+    grid-template-rows: repeat(3, clamp(48px, 3.8vw, 68px));
     grid-template-areas:
       ". top ."
       "left hub right"
@@ -547,14 +547,14 @@
   .qc-self { grid-area: self; }
   .qc-core {
     grid-area: hub;
-    width: 40px;
-    height: 40px;
+    width: clamp(44px, 3.5vw, 62px);
+    height: clamp(44px, 3.5vw, 62px);
     border-radius: 8px;
     background: rgba(0, 0, 0, 0.35);
     border: 1px solid rgba(241, 207, 130, 0.25);
     display: grid;
     place-items: center;
-    font-size: 11px;
+    font-size: clamp(13px, 1.1vw, 18px);
     font-weight: 900;
     color: var(--gold);
     line-height: 1.1;
@@ -562,9 +562,9 @@
     font-family: "Songti SC", "STSong", serif;
   }
   .qc-slot {
-    width: 42px;
-    height: 42px;
-    border-radius: 8px;
+    width: clamp(46px, 3.6vw, 64px);
+    height: clamp(46px, 3.6vw, 64px);
+    border-radius: 9px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -576,16 +576,16 @@
     transition: transform 0.2s ease;
   }
   .qc-slot .suit-ch {
-    font-size: 21px;
+    font-size: clamp(23px, 1.9vw, 34px);
     font-weight: 900;
     font-family: "Kaiti SC", "STKaiti", "Songti SC", serif;
     text-shadow: 0 1px 2px rgba(0,0,0,0.45);
   }
   .qc-slot .who {
-    font-size: 9px;
+    font-size: clamp(11px, 0.85vw, 15px);
     font-weight: 700;
     opacity: 0.9;
-    margin-top: 1px;
+    margin-top: 2px;
   }
   .qc-self.qc-slot {
     border: 2px solid var(--gold);
@@ -621,16 +621,16 @@
     text-align: center;
   }
   .hub-turn {
-    font-size: clamp(16px, 1.6vw, 22px);
+    font-size: clamp(20px, 2.0vw, 32px);
     font-weight: 900;
     color: var(--active);
     letter-spacing: 0.5px;
   }
   .hub-wall {
-    font-size: 13px;
+    font-size: clamp(15px, 1.3vw, 22px);
     font-weight: 700;
     color: var(--gold);
-    margin-top: 2px;
+    margin-top: 4px;
   }
 
   .last-play-box {
@@ -639,7 +639,7 @@
     gap: 12px;
   }
   .last-play-label {
-    font-size: 13px;
+    font-size: clamp(15px, 1.25vw, 21px);
     font-weight: 700;
     color: var(--sub);
     white-space: nowrap;
@@ -722,15 +722,15 @@
   .tile.hand.is-que::after {
     content: "缺";
     position: absolute;
-    top: 2px;
-    right: 3px;
-    font-size: 11px;
+    top: 3px;
+    right: 4px;
+    font-size: clamp(13px, 1.05vw, 18px);
     font-weight: 900;
     color: #fff;
     background: #e8590c;
-    border-radius: 4px;
-    padding: 0 4px;
-    line-height: 15px;
+    border-radius: 5px;
+    padding: 1px 6px;
+    line-height: 1.25;
   }
 
   .tile.hand.dimmed {
@@ -775,15 +775,15 @@
     display: none;
     background: linear-gradient(135deg, #f59f00, #d9480f);
     color: #fff;
-    font-size: 12px;
+    font-size: clamp(14px, 1.15vw, 20px);
     font-weight: 900;
-    padding: 2px 10px;
+    padding: 3px 12px;
     border-radius: 999px;
   }
   .ting-pill.show { display: inline-block; }
 
   .turn-tip {
-    font-size: clamp(14px, 1.3vw, 17px);
+    font-size: clamp(16px, 1.45vw, 25px);
     font-weight: 800;
     color: var(--gold);
     text-shadow: 0 2px 6px rgba(0,0,0,0.45);
@@ -861,7 +861,7 @@
   .dingque-bar.show { display: flex; }
 
   .dq-label {
-    font-size: 16px;
+    font-size: clamp(18px, 1.5vw, 26px);
     font-weight: 800;
     color: var(--gold);
     white-space: nowrap;
@@ -871,8 +871,8 @@
     position: relative;
     border: 2px solid rgba(255,255,255,0.28);
     border-radius: 16px;
-    padding: 10px 26px;
-    font-size: 22px;
+    padding: 12px 30px;
+    font-size: clamp(22px, 1.9vw, 32px);
     font-weight: 900;
     color: #fff;
     cursor: pointer;
@@ -1224,7 +1224,7 @@
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <span class="que-badge que-none" id="que-3">定缺中</span>
-        <span style="font-size:11px;color:var(--sub);" id="count-3">13张</span>
+        <span style="font-size:clamp(13px, 1.05vw, 18px);font-weight:700;color:var(--sub);" id="count-3">13张</span>
       </div>
       <div class="back-and-melds">
         <div class="back-row" id="back-3"></div>
@@ -1272,7 +1272,7 @@
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <span class="que-badge que-none" id="que-1">定缺中</span>
-        <span style="font-size:11px;color:var(--sub);" id="count-1">13张</span>
+        <span style="font-size:clamp(13px, 1.05vw, 18px);font-weight:700;color:var(--sub);" id="count-1">13张</span>
       </div>
       <div class="back-and-melds">
         <div class="melds-strip" id="melds-1"></div>
