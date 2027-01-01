@@ -2791,12 +2791,36 @@
     document.getElementById("tingPill").classList.toggle("show", waitingList.length > 0);
 
     const tdEl = document.getElementById("tingDetail");
-    const activeTing = (phase === "playerDiscard" && selectedIdx >= 0 && display[selectedIdx])
-      ? (discardTingMap.get(display[selectedIdx].t) || [])
-      : waitingList;
-    if (activeTing.length > 0 && phase !== "over" && phase !== "swap3" && phase !== "dingque") {
-      tdEl.innerHTML = `<span>${phase === "playerDiscard" ? "打出后听牌：" : "当前听牌："}</span>` +
-        activeTing.map(x => `<span class="td-item"><b>${tileName(x.t)}</b> 剩${x.remain}张 · ${x.label}(${x.fan}番)</span>`).join("");
+    let tdHtml = "";
+    if (phase !== "over" && phase !== "swap3" && phase !== "dingque") {
+      if (phase === "playerDiscard" && selectedIdx >= 0 && display[selectedIdx]) {
+        const picked = display[selectedIdx].t;
+        const list = discardTingMap.get(picked) || [];
+        if (list.length > 0) {
+          tdHtml = `<span>打出【${tileName(picked)}】后听牌：</span>` +
+            list.map(x => `<span class="td-item"><b>${tileName(x.t)}</b> 剩${x.remain}张 · ${x.label}(${x.fan}番)</span>`).join("");
+        }
+      } else if (phase === "playerDiscard" && discardTingMap.size > 0) {
+        // Show clickable/readable preview even before selecting a tile!
+        const entries = Array.from(discardTingMap.entries()).filter(([t]) => !hasQ || tileSuit(t) === qs);
+        if (entries.length > 0) {
+          tdHtml = `<span>可听牌出法：</span>` +
+            entries.slice(0, 4).map(([t, list]) =>
+              `<span class="td-item">打<b>${tileName(t)}</b> → 听 ${list.map(x => `${tileName(x.t)}(剩${x.remain})`).join("、")}</span>`
+            ).join("");
+        }
+      } else if (waitingList.length > 0) {
+        tdHtml = `<span>当前听牌：</span>` +
+          waitingList.map(x => `<span class="td-item"><b>${tileName(x.t)}</b> 剩${x.remain}张 · ${x.label}(${x.fan}番)</span>`).join("");
+      } else if (hasQ && qs >= 0 && (phase === "playerDiscard" || phase === "aiThinking" || phase === "waitAction")) {
+        const qCnt = hands[0].filter(t => tileSuit(t) === qs).length;
+        if (qCnt > 0) {
+          tdHtml = `<span style="color:#ffd8a8;">定缺提醒：手里还剩 <b>${qCnt} 张${SUIT_NAME[qs]}</b>，打完缺门后才能听牌/胡牌</span>`;
+        }
+      }
+    }
+    if (tdHtml) {
+      tdEl.innerHTML = tdHtml;
       tdEl.classList.add("show");
     } else {
       tdEl.classList.remove("show");
