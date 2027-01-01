@@ -214,16 +214,16 @@
   }
   .ctrl-btn:active { transform: scale(0.95); }
 
-  /* Arena: TRUE edge-to-edge fill at any landscape resolution (1080p / 2K / L8 3K / 4K) */
+  /* Arena: symmetric full-width top seat mirroring bottom dock, balanced side seats */
   .arena {
     width: 100%;
     height: 100%;
     margin: 0;
     display: grid;
-    grid-template-columns: clamp(190px, 16.5vw, 440px) 1fr clamp(190px, 16.5vw, 440px);
+    grid-template-columns: clamp(190px, 14.5vw, 360px) 1fr clamp(190px, 14.5vw, 360px);
     grid-template-rows: auto 1fr;
     grid-template-areas:
-      "left top right"
+      "top top top"
       "left center right";
     gap: clamp(8px, 0.9vw, 18px);
     min-height: 0;
@@ -277,21 +277,23 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    padding: 10px 16px;
-    gap: 8px 16px;
+    padding: clamp(10px, 1.2vh, 18px) clamp(14px, 1.8vw, 28px);
+    gap: 10px 24px;
     min-width: 0;
-    min-height: 68px;
+    min-height: clamp(104px, 13vh, 168px);
     overflow: visible;
   }
   .seat-top .back-row {
     flex-wrap: wrap;
     justify-content: center;
+    gap: clamp(4px, 0.45vw, 10px);
     max-width: 100%;
     overflow: visible;
   }
   .seat-top .tile-back {
-    width: clamp(20px, min(1.9vw, 3.6vh), 48px);
-    height: clamp(28px, min(2.6vw, 5.0vh), 66px);
+    width: clamp(34px, min(3.2vw, 6.2vh), 76px);
+    height: clamp(48px, min(4.5vw, 8.6vh), 104px);
+    border-radius: 7px;
   }
   .seat-top .melds-strip {
     justify-content: center;
@@ -428,9 +430,9 @@
   }
   .seat-left .tile-back,
   .seat-right .tile-back {
-    width: clamp(22px, min(2.3vw, 4.2vh), 54px);
-    height: clamp(30px, min(3.2vw, 5.8vh), 74px);
-    border-radius: 5px;
+    width: clamp(24px, min(2.4vw, 4.5vh), 58px);
+    height: clamp(34px, min(3.3vw, 6.2vh), 80px);
+    border-radius: 6px;
     box-shadow: 0 2px 0 #0a3626, 0 3px 6px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.28);
   }
   .seat-left .melds-strip,
@@ -691,10 +693,10 @@
     box-shadow: 0 4px 0 #b19e7a, 0 7px 0 var(--tile-base), 0 12px 22px rgba(0,0,0,0.48);
   }
 
-  /* HUGE touch-friendly hand tiles scaling edge-to-edge on 1080p / 2K / L8 3K / 4K */
+  /* HUGE touch-friendly hand tiles balanced with top/side seats */
   .tile.hand {
-    width: clamp(54px, min(6.2vw, 12.2vh), 166px);
-    height: clamp(76px, min(8.6vw, 17vh), 232px);
+    width: clamp(54px, min(5.6vw, 10.6vh), 140px);
+    height: clamp(76px, min(7.8vw, 14.8vh), 194px);
     border-radius: 12px;
     border-width: 2px;
     box-shadow: 0 4px 0 #b5a27d, 0 8px 0 var(--tile-base), 0 14px 24px rgba(0,0,0,0.52);
@@ -788,12 +790,12 @@
   }
 
   .hand-tray {
-    min-height: clamp(104px, min(10.6vw, 19.5vh), 268px);
+    min-height: clamp(100px, min(9.8vw, 16.5vh), 220px);
     display: flex;
     align-items: flex-end;
     justify-content: center;
     gap: clamp(3px, 0.45vw, 12px);
-    padding: clamp(12px, 1.4vh, 22px) clamp(8px, 1vw, 18px) clamp(10px, 1.2vh, 18px);
+    padding: clamp(10px, 1.2vh, 18px) clamp(8px, 1vw, 18px) clamp(8px, 1.0vh, 16px);
     border-radius: 18px;
     background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.38));
     border: 1px solid rgba(241, 207, 130, 0.18);
