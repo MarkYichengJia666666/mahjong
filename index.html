@@ -99,9 +99,9 @@
     border: 1.5px solid var(--gold-dim);
     background: rgba(0, 0, 0, 0.34);
     color: var(--gold);
-    font-size: 17px;
+    font-size: clamp(18px, 1.5vw, 25px);
     font-weight: 800;
-    padding: 12px 26px;
+    padding: clamp(12px, 1.4vh, 17px) clamp(28px, 2.8vw, 44px);
     border-radius: 999px;
     cursor: pointer;
     transition: transform 0.12s ease, background 0.15s ease;
@@ -173,8 +173,8 @@
     background: rgba(0, 0, 0, 0.3);
     color: var(--text);
     border-radius: 999px;
-    padding: 8px 18px;
-    font-size: 14px;
+    padding: clamp(9px, 1.1vh, 14px) clamp(20px, 2vw, 32px);
+    font-size: clamp(16px, 1.3vw, 22px);
     font-weight: 800;
     cursor: pointer;
     transition: all 0.14s ease;
@@ -913,98 +913,102 @@
   .modal-mask.hidden { display: none; }
 
   .modal-card {
-    width: min(860px, 95vw);
+    width: min(1760px, 96vw);
     max-height: 92dvh;
     overflow-y: auto;
     background: linear-gradient(160deg, #115240, #07281f);
-    border: 2.5px solid var(--gold);
-    border-radius: 26px;
-    padding: 22px 26px;
+    border: 3px solid var(--gold);
+    border-radius: 28px;
+    padding: clamp(24px, 2.8vh, 40px) clamp(26px, 3vw, 48px);
     text-align: center;
     box-shadow: 0 26px 70px rgba(0,0,0,0.7);
   }
   .result-hands {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin: 10px 0 14px;
+    gap: clamp(10px, 1.1vh, 14px);
+    margin: 14px 0 18px;
   }
   .rh-row {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: clamp(12px, 1.4vw, 22px);
     background: rgba(0, 0, 0, 0.28);
-    border: 1px solid rgba(241, 207, 130, 0.22);
-    border-radius: 12px;
-    padding: 6px 10px;
+    border: 1.5px solid rgba(241, 207, 130, 0.22);
+    border-radius: 14px;
+    padding: clamp(8px, 1vh, 14px) clamp(12px, 1.4vw, 22px);
     overflow-x: auto;
   }
   .rh-row.winner {
     border-color: var(--gold);
-    background: rgba(241, 207, 130, 0.09);
+    background: rgba(241, 207, 130, 0.11);
   }
   .rh-meta {
-    min-width: 96px;
+    min-width: clamp(140px, 12vw, 220px);
     text-align: left;
     flex-shrink: 0;
   }
-  .rh-meta .n { font-size: 14px; font-weight: 800; color: #fff; }
-  .rh-meta .s { font-size: 11px; color: var(--gold); margin-top: 2px; }
+  .rh-meta .n { font-size: clamp(18px, 1.5vw, 26px); font-weight: 800; color: #fff; }
+  .rh-meta .s { font-size: clamp(14px, 1.15vw, 20px); color: var(--gold); margin-top: 3px; }
   .rh-tiles {
     display: flex;
     align-items: center;
-    gap: 3px;
+    gap: clamp(4px, 0.45vw, 8px);
     flex-wrap: nowrap;
   }
+  .rh-tiles .tile.xs {
+    width: clamp(32px, min(3.1vw, 5.2vh), 64px);
+    height: clamp(44px, min(4.3vw, 7.2vh), 88px);
+  }
   .rh-tiles .win-tile {
-    margin-left: 8px;
+    margin-left: 12px;
     border-color: #ffd43b;
-    box-shadow: 0 0 12px rgba(255, 212, 59, 0.7), 0 3px 0 #b19e7a, 0 5px 0 #1c7654;
+    box-shadow: 0 0 14px rgba(255, 212, 59, 0.75), 0 3px 0 #b19e7a, 0 5px 0 #1c7654;
   }
 
   .modal-title {
-    font-size: clamp(32px, 3.6vw, 44px);
+    font-size: clamp(38px, 3.8vw, 60px);
     font-weight: 900;
     letter-spacing: 3px;
     color: var(--gold);
-    margin: 0 0 10px;
+    margin: 0 0 12px;
   }
 
   .modal-sub {
-    font-size: 15px;
+    font-size: clamp(17px, 1.45vw, 24px);
     color: var(--sub);
-    margin: 0 0 20px;
-    line-height: 1.7;
+    margin: 0 0 24px;
+    line-height: 1.75;
   }
 
   .score-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin: 16px 0 22px;
+    gap: clamp(12px, 1.4vw, 22px);
+    margin: 18px 0 24px;
   }
   .score-pill {
     background: rgba(0,0,0,0.3);
-    border: 1px solid rgba(241, 207, 130, 0.28);
-    border-radius: 14px;
-    padding: 10px 6px;
+    border: 1.5px solid rgba(241, 207, 130, 0.28);
+    border-radius: 16px;
+    padding: clamp(12px, 1.6vh, 20px) 14px;
   }
-  .score-pill .n { font-size: 14px; font-weight: 700; color: #fff; }
-  .score-pill .t { font-size: 11px; color: var(--sub); margin-top: 2px; min-height: 15px; }
-  .score-pill .v { font-size: 20px; font-weight: 900; color: var(--gold); margin-top: 2px; }
-  .score-pill .d { font-size: 13px; font-weight: 800; }
+  .score-pill .n { font-size: clamp(18px, 1.5vw, 26px); font-weight: 800; color: #fff; }
+  .score-pill .t { font-size: clamp(14px, 1.15vw, 20px); color: var(--sub); margin-top: 4px; min-height: 22px; }
+  .score-pill .v { font-size: clamp(28px, 2.5vw, 42px); font-weight: 900; color: var(--gold); margin-top: 4px; }
+  .score-pill .d { font-size: clamp(16px, 1.35vw, 24px); font-weight: 800; margin-top: 2px; }
   .pos { color: #51cf66; }
   .neg { color: #ff6b6b; }
 
   .log-list {
     text-align: left;
-    max-height: 120px;
+    max-height: clamp(140px, 18vh, 240px);
     overflow-y: auto;
     background: rgba(0,0,0,0.24);
-    border-radius: 12px;
-    padding: 8px 12px;
-    font-size: 13px;
-    line-height: 1.6;
+    border-radius: 14px;
+    padding: 12px 18px;
+    font-size: clamp(15px, 1.25vw, 21px);
+    line-height: 1.7;
     color: var(--text);
   }
 
@@ -1013,9 +1017,9 @@
     border-radius: 999px;
     background: linear-gradient(135deg, #f6d88c, #c89437);
     color: #1a1f1c;
-    font-size: 19px;
+    font-size: clamp(20px, 1.65vw, 28px);
     font-weight: 900;
-    padding: 13px 44px;
+    padding: clamp(13px, 1.5vh, 18px) clamp(40px, 3.8vw, 60px);
     cursor: pointer;
     box-shadow: 0 8px 24px rgba(241, 207, 130, 0.36);
   }
