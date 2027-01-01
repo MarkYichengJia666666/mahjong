@@ -1531,9 +1531,9 @@
     <div class="opt-row">
       <div class="opt-group" id="modePicker">
         <span class="opt-label">局数</span>
-        <button class="mode-btn" data-mode="1">单局娱乐</button>
-        <button class="mode-btn active" data-mode="5">五局积分</button>
-        <button class="mode-btn" data-mode="0">无限计分</button>
+        <button class="mode-btn" data-mode="3">三圈</button>
+        <button class="mode-btn active" data-mode="5">五圈</button>
+        <button class="mode-btn" data-mode="0">无限次数</button>
       </div>
       <div class="opt-group" id="swapPicker">
         <span class="opt-label">换三张</span>
@@ -2047,7 +2047,7 @@
   function updateRoundPill() {
     const el = document.getElementById("roundPill");
     if (!el) return;
-    const base = maxRounds === 1 ? "单局娱乐" : maxRounds === 5 ? `五局积分 · 第 ${currentRound}/5 局` : `无限计分 · 第 ${currentRound} 局`;
+    const base = maxRounds === 3 ? `三圈 · 第 ${currentRound}/3 圈` : maxRounds === 5 ? `五圈 · 第 ${currentRound}/5 圈` : `无限次数 · 第 ${currentRound} 圈`;
     const dShort = dealer === 0 ? "我" : PLAYERS[dealer].name;
     el.textContent = `${base} · 庄:${dShort}${dealerStreak > 1 ? `×${dealerStreak}` : ""}`;
   }
@@ -2621,18 +2621,20 @@
     }
 
     const matchOver = maxRounds > 0 && currentRound >= maxRounds;
-    let titleTxt = hasWon[0] ? "🎉 本局战果不错！" : "血战结束";
+    let titleTxt = hasWon[0] ? "🎉 本圈战果不错！" : "血战结束";
     if (matchOver && maxRounds === 5) {
       const best = Math.max(...scores);
       const champ = scores.findIndex(s => s === best);
-      titleTxt = `🏆 五局总冠军：${PLAYERS[champ].name}`;
-    } else if (matchOver && maxRounds === 1) {
-      titleTxt = hasWon[0] ? "🎉 娱乐局胡牌！" : "娱乐局结束";
+      titleTxt = `🏆 五圈总冠军：${PLAYERS[champ].name}`;
+    } else if (matchOver && maxRounds === 3) {
+      const best = Math.max(...scores);
+      const champ = scores.findIndex(s => s === best);
+      titleTxt = `🏆 三圈总冠军：${PLAYERS[champ].name}`;
     }
     document.getElementById("resultTitle").textContent = titleTxt;
     const nextDName = matchOver ? "下场重新定庄" : `${PLAYERS[nextDealer].name}（${nextDealerReason}）`;
-    document.getElementById("resultSub").textContent = `${hasWon.filter(Boolean).length} 家胡牌 · 剩余 ${wall.length} 张 · ${maxRounds === 0 ? `累计第 ${currentRound} 局` : `第 ${currentRound}/${maxRounds} 局`} · 下局庄家：${nextDName}`;
-    document.getElementById("btnNext").textContent = matchOver ? "重新开赛" : "下一局";
+    document.getElementById("resultSub").textContent = `${hasWon.filter(Boolean).length} 家胡牌 · 剩余 ${wall.length} 张 · ${maxRounds === 0 ? `累计第 ${currentRound} 圈` : `第 ${currentRound}/${maxRounds} 圈`} · 下圈庄家：${nextDName}`;
+    document.getElementById("btnNext").textContent = matchOver ? "重新开赛" : "下一圈";
 
     // Render all 4 players' final melds + hands cleanly in single horizontal rows
     const rhBox = document.getElementById("resultHands");
