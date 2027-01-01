@@ -2850,7 +2850,12 @@
     const tdEl = document.getElementById("tingDetail");
     let tdHtml = "";
     if (phase !== "over" && phase !== "swap3" && phase !== "dingque") {
-      if (phase === "playerDiscard" && selectedIdx >= 0 && display[selectedIdx]) {
+      if (hasQ && qs >= 0 && (phase === "playerDiscard" || phase === "aiThinking" || phase === "waitAction")) {
+        const qCnt = hands[0].filter(t => tileSuit(t) === qs).length;
+        if (qCnt > 0) {
+          tdHtml = `<span style="color:#ffd8a8;">定缺提醒：手里还剩 <b>${qCnt} 张${SUIT_NAME[qs]}</b>，打完缺门后才能听牌/胡牌</span>`;
+        }
+      } else if (phase === "playerDiscard" && selectedIdx >= 0 && display[selectedIdx]) {
         const picked = display[selectedIdx].t;
         const list = discardTingMap.get(picked) || [];
         if (list.length > 0) {
@@ -2858,8 +2863,8 @@
             list.map(x => `<span class="td-item"><b>${tileName(x.t)}</b> 剩${x.remain}张 · ${x.label}(${x.fan}番)</span>`).join("");
         }
       } else if (phase === "playerDiscard" && discardTingMap.size > 0) {
-        // Show clickable/readable preview even before selecting a tile!
-        const entries = Array.from(discardTingMap.entries()).filter(([t]) => !hasQ || tileSuit(t) === qs);
+        // Show readable preview even before selecting a tile (only when no dingque tiles remain)
+        const entries = Array.from(discardTingMap.entries());
         if (entries.length > 0) {
           tdHtml = `<span>可听牌出法：</span>` +
             entries.slice(0, 4).map(([t, list]) =>
@@ -2869,11 +2874,6 @@
       } else if (waitingList.length > 0) {
         tdHtml = `<span>当前听牌：</span>` +
           waitingList.map(x => `<span class="td-item"><b>${tileName(x.t)}</b> 剩${x.remain}张 · ${x.label}(${x.fan}番)</span>`).join("");
-      } else if (hasQ && qs >= 0 && (phase === "playerDiscard" || phase === "aiThinking" || phase === "waitAction")) {
-        const qCnt = hands[0].filter(t => tileSuit(t) === qs).length;
-        if (qCnt > 0) {
-          tdHtml = `<span style="color:#ffd8a8;">定缺提醒：手里还剩 <b>${qCnt} 张${SUIT_NAME[qs]}</b>，打完缺门后才能听牌/胡牌</span>`;
-        }
       }
     }
     if (tdHtml) {
@@ -2893,7 +2893,7 @@
       if (isQ) el.classList.add("is-que");
       if (phase === "playerDiscard" && hasQ && !isQ) el.classList.add("dimmed");
       if (phase === "swap3" && swapPickedIdxs.includes(i)) el.classList.add("swap-picked");
-      if (phase === "playerDiscard" && discardTingMap.has(item.t) && (!hasQ || isQ)) el.classList.add("can-ting");
+      if (phase === "playerDiscard" && !hasQ && !isQ && discardTingMap.has(item.t)) el.classList.add("can-ting");
       if (phase === "playerDiscard" && dangerNow && seenForSelf[item.t] >= 3) el.classList.add("is-safe");
       if (i === selectedIdx) el.classList.add("selected");
       el.classList.add("slide-shift");
