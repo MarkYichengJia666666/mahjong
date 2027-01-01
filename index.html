@@ -43,6 +43,7 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
+    overscroll-behavior: none;
     background: var(--wood-2);
     font-family: "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -591,7 +592,11 @@
   .qc-slot.que-1 { background: linear-gradient(155deg, #1d72c2, #0f4378); }
   .qc-slot.que-2 { background: linear-gradient(155deg, #1a8c57, #0d5030); }
 
-  /* Smooth slide-insert tile dragging */
+  /* Smooth slide-insert tile dragging (touchscreen + mouse) */
+  .tile.hand {
+    touch-action: none;
+    -webkit-user-drag: none;
+  }
   .tile.hand.slide-shift {
     transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
@@ -785,6 +790,8 @@
     border-radius: 18px;
     background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.38));
     border: 1px solid rgba(241, 207, 130, 0.18);
+    touch-action: none;
+    overscroll-behavior: contain;
   }
 
   /* Giant QQ-Mahjong style circular call stamps */
@@ -2210,10 +2217,11 @@
       if (i === selectedIdx) el.classList.add("selected");
       el.classList.add("slide-shift");
 
-      // Smooth pointer-based slide-insert (mouse + L8 touchscreen!)
+      // Smooth pointer-based slide-insert (mouse + L8 car touchscreen!)
       el.addEventListener("pointerdown", (e) => {
         if (e.button !== 0 && e.pointerType === "mouse") return;
         ensureAudio();
+        const activePid = e.pointerId;
         const startX = e.clientX;
         const startRects = renderedEls.map(node => node.getBoundingClientRect());
         const stepW = startRects.length > 1
@@ -2221,15 +2229,18 @@
           : startRects[0].width;
         let dragging = false;
         let targetIdx = i;
+        let ended = false;
 
         const onMove = (ev) => {
+          if (ev.pointerId !== activePid || ended) return;
           const dx = ev.clientX - startX;
-          if (!dragging && Math.abs(dx) > 8) {
+          if (!dragging && Math.abs(dx) > 6) {
             dragging = true;
             el.classList.add("is-dragging");
-            el.setPointerCapture?.(ev.pointerId);
+            try { el.setPointerCapture?.(activePid); } catch (_) {}
           }
           if (!dragging) return;
+          ev.preventDefault();
           el.style.transform = `translate(${dx}px, -18px) scale(1.05)`;
           const centerX = startRects[i].left + startRects[i].width / 2 + dx;
           let newIdx = i;
@@ -2251,24 +2262,35 @@
           });
         };
 
-        const onUp = () => {
+        const cleanup = () => {
           window.removeEventListener("pointermove", onMove);
           window.removeEventListener("pointerup", onUp);
-          window.removeEventListener("pointercancel", onUp);
+          window.removeEventListener("pointercancel", onCancel);
+          try { if (el.hasPointerCapture?.(activePid)) el.releasePointerCapture(activePid); } catch (_) {}
+        };
+
+        const finishDrag = () => {
+          el.classList.remove("is-dragging");
+          renderedEls.forEach(node => { node.style.transform = ""; });
+          if (targetIdx !== i) {
+            const ordered = display.map(d => d.t);
+            const [moved] = ordered.splice(i, 1);
+            ordered.splice(targetIdx, 0, moved);
+            hands[0] = ordered;
+            drawnTile = null;
+            manualOrder = true;
+            selectedIdx = -1;
+            tone(690, 0.035, 0.08);
+            renderAll();
+          }
+        };
+
+        const onUp = (ev) => {
+          if (ev.pointerId !== activePid || ended) return;
+          ended = true;
+          cleanup();
           if (dragging) {
-            el.classList.remove("is-dragging");
-            renderedEls.forEach(node => { node.style.transform = ""; });
-            if (targetIdx !== i) {
-              const ordered = display.map(d => d.t);
-              const [moved] = ordered.splice(i, 1);
-              ordered.splice(targetIdx, 0, moved);
-              hands[0] = ordered;
-              drawnTile = null;
-              manualOrder = true;
-              selectedIdx = -1;
-              tone(690, 0.035, 0.08);
-              renderAll();
-            }
+            finishDrag();
             return;
           }
           // Tap (select / discard)
@@ -2281,9 +2303,16 @@
           else { selectedIdx = i; tone(740, 0.04, 0.1); renderAll(); }
         };
 
-        window.addEventListener("pointermove", onMove);
+        const onCancel = (ev) => {
+          if (ev.pointerId !== activePid || ended) return;
+          ended = true;
+          cleanup();
+          if (dragging) finishDrag();
+        };
+
+        window.addEventListener("pointermove", onMove, { passive: false });
         window.addEventListener("pointerup", onUp);
-        window.addEventListener("pointercancel", onUp);
+        window.addEventListener("pointercancel", onCancel);
       });
 
       renderedEls.push(el);
@@ -2474,6 +2503,11 @@
       showFsToast("全屏请求被浏览器拦截，请点地址栏右侧自带「全屏」图标");
     }
   }
+  // Extra guard: stop touchscreen browser scrolling/swiping from hijacking hand tray drag
+  document.getElementById("handTray").addEventListener("touchmove", (e) => {
+    e.preventDefault();
+  }, { passive: false });
+
   document.getElementById("btnFull").onclick = toggleFullscreen;
   document.getElementById("btnStartFull").onclick = async () => {
     if (isFullscreenSupported()) {
