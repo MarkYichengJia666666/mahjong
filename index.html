@@ -448,6 +448,25 @@
   }
   .seat-card.won .won-stamp { display: block; }
 
+  /* Golden carved dealer badge (庄 / 连庄) */
+  .dealer-badge {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffe066, #d97706);
+    color: #2b1804;
+    font-size: clamp(12px, 1vw, 17px);
+    font-weight: 900;
+    padding: 1px 8px;
+    border-radius: 999px;
+    border: 1.5px solid #fff3bf;
+    box-shadow: 0 2px 8px rgba(255, 212, 59, 0.55);
+    line-height: 1.25;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .dealer-badge.show { display: inline-flex; }
+
   .seat-top {
     grid-area: top;
     display: flex;
@@ -1382,7 +1401,7 @@
       <div class="seat-id">
         <div class="avatar av-2">界</div>
         <div>
-          <div class="seat-name">X界</div>
+          <div class="seat-name" style="display:flex;align-items:center;gap:6px;">X界<span class="dealer-badge" id="dealer-2">庄</span></div>
           <div style="display:flex;gap:6px;align-items:center;margin-top:2px;">
             <span class="seat-score" id="score-2">100</span>
             <span class="que-badge que-none" id="que-2">定缺中</span>
@@ -1400,7 +1419,7 @@
       <div class="seat-id">
         <div class="avatar av-3">氪</div>
         <div>
-          <div class="seat-name">X氪</div>
+          <div class="seat-name" style="display:flex;align-items:center;gap:6px;">X氪<span class="dealer-badge" id="dealer-3">庄</span></div>
           <div class="seat-score" id="score-3">100</div>
         </div>
       </div>
@@ -1448,7 +1467,7 @@
       <div class="seat-id">
         <div class="avatar av-1">来</div>
         <div>
-          <div class="seat-name">X来</div>
+          <div class="seat-name" style="display:flex;align-items:center;gap:6px;">X来<span class="dealer-badge" id="dealer-1">庄</span></div>
           <div class="seat-score" id="score-1">100</div>
         </div>
       </div>
@@ -1485,7 +1504,7 @@
     <div class="self-bar">
       <div class="self-status" id="seat-0">
         <div class="avatar av-0">理想</div>
-        <div class="seat-name">我（理想）</div>
+        <div class="seat-name" style="display:flex;align-items:center;gap:6px;">我（理想）<span class="dealer-badge" id="dealer-0">庄</span></div>
         <div class="seat-score" id="score-0">100</div>
         <span class="que-badge que-none" id="que-0">定缺中</span>
         <span class="ting-pill" id="tingPill">已听牌</span>
@@ -1943,6 +1962,11 @@
   let roundDelta = [0, 0, 0, 0];
   let maxRounds = 5;   // 1 = 单局, 5 = 五局, 0 = 无限
   let currentRound = 1;
+  let dealer = 0;        // 当前局庄家 (0=我, 1=X来, 2=X界, 3=X氪)
+  let nextDealer = 0;
+  let dealerStreak = 1;
+  let firstWinRecorded = false;
+  let nextDealerReason = "";
   let swapEnabled = true;
   let aiLevel = "master"; // master | casual
   let swapDir = 0; // 0 = 顺时针(给下家), 1 = 逆时针(给上家), 2 = 对家
@@ -2023,21 +2047,30 @@
   function updateRoundPill() {
     const el = document.getElementById("roundPill");
     if (!el) return;
-    el.textContent = maxRounds === 1 ? "单局娱乐" : maxRounds === 5 ? `五局积分 · 第 ${currentRound}/5 局` : `无限计分 · 第 ${currentRound} 局`;
+    const base = maxRounds === 1 ? "单局娱乐" : maxRounds === 5 ? `五局积分 · 第 ${currentRound}/5 局` : `无限计分 · 第 ${currentRound} 局`;
+    const dShort = dealer === 0 ? "我" : PLAYERS[dealer].name;
+    el.textContent = `${base} · 庄:${dShort}${dealerStreak > 1 ? `×${dealerStreak}` : ""}`;
   }
 
   function startMatch() {
     scores = [100, 100, 100, 100];
     currentRound = 1;
+    dealer = Math.floor(Math.random() * 4);
+    dealerStreak = 1;
     startRound();
   }
 
   function startNextRound() {
     if (maxRounds > 0 && currentRound >= maxRounds) {
-      // Match finished -> reset scores for a fresh match
+      // Match finished -> reset scores and re-roll dealer for a fresh match
       scores = [100, 100, 100, 100];
       currentRound = 1;
+      dealer = Math.floor(Math.random() * 4);
+      dealerStreak = 1;
     } else {
+      if (nextDealer === dealer) dealerStreak += 1;
+      else dealerStreak = 1;
+      dealer = nextDealer;
       currentRound += 1;
     }
     startRound();
@@ -2075,6 +2108,9 @@
     pendingKong = null;
     discardCount = 0;
     drawFromKong = false;
+    firstWinRecorded = false;
+    nextDealer = (dealer + 1) % 4;
+    nextDealerReason = "流局轮下家";
     document.getElementById("swapBar").classList.remove("show");
     document.getElementById("dingQueBar").classList.remove("show");
 
@@ -2165,9 +2201,9 @@
     queSuits[0] = suit;
     for (let p = 1; p < 4; p++) queSuits[p] = leastSuit(hands[p]);
     document.getElementById("dingQueBar").classList.remove("show");
-    roundLog.push(`定缺完成：我缺${SUIT_NAME[queSuits[0]]} · X来缺${SUIT_NAME[queSuits[1]]} · X界缺${SUIT_NAME[queSuits[2]]} · X氪缺${SUIT_NAME[queSuits[3]]}`);
-    turn = 0;
-    beginDraw(0);
+    roundLog.push(`定缺完成：我缺${SUIT_NAME[queSuits[0]]} · X来缺${SUIT_NAME[queSuits[1]]} · X界缺${SUIT_NAME[queSuits[2]]} · X氪缺${SUIT_NAME[queSuits[3]]}｜本局庄家：${PLAYERS[dealer].name}${dealerStreak > 1 ? `（连庄×${dealerStreak}）` : ""}`);
+    turn = dealer;
+    beginDraw(dealer);
   }
 
   function beginDraw(p, fromKong = false) {
@@ -2194,9 +2230,9 @@
     }
   }
 
-  function currentWinCtx(isZimo) {
+  function currentWinCtx(isZimo, p = turn) {
     return {
-      tianHu: isZimo && discardCount === 0 && turn === 0 && melds[0].length === 0,
+      tianHu: isZimo && discardCount === 0 && p === dealer && melds[p].length === 0,
       diHu: discardCount <= 1 && !isZimo,
       gangShangHua: isZimo && drawFromKong,
       haiDi: wall.length === 0
@@ -2318,7 +2354,7 @@
 
   function aiTurn(p) {
     const wt = checkWin(hands[p], melds[p].length, queSuits[p]);
-    if (wt) { executeMultiWin([ { p, wt } ], -1, null, true, { gangShangHua: drawFromKong, haiDi: wall.length === 0 }); return; }
+    if (wt) { executeMultiWin([ { p, wt } ], -1, null, true, { tianHu: discardCount === 0 && p === dealer && melds[p].length === 0, gangShangHua: drawFromKong, haiDi: wall.length === 0 }); return; }
     const c = countArr(hands[p]);
     for (let i = 0; i < 27; i++) {
       if (tileSuit(i) !== queSuits[p] && c[i] === 4) { executeAnGang(p, i); return; }
@@ -2487,6 +2523,21 @@
     // Track winners first so zimo only charges remaining losers
     winners.forEach(w => { hasWon[w.p] = true; });
 
+    // Authentic Sichuan Blood-Battle dealer rotation:
+    // 1) First hu (single winner) -> that winner becomes next dealer (or 连庄 if already dealer)
+    // 2) First hu is 一炮多响 -> the discarder (点炮者) becomes next dealer
+    // 3) No hu (荒庄) -> rotates counter-clockwise to next player (default set at startRound)
+    if (!firstWinRecorded) {
+      firstWinRecorded = true;
+      if (!isZimo && winners.length > 1) {
+        nextDealer = from;
+        nextDealerReason = `一炮${winners.length === 2 ? "双" : "三"}响，点炮坐庄`;
+      } else {
+        nextDealer = winners[0].p;
+        nextDealerReason = nextDealer === dealer ? "首胡连庄" : "首胡坐庄";
+      }
+    }
+
     // Only attach the physical winTile into winners[0]'s hand array to guarantee strict 108-card conservation;
     // co-winners mark sharedWin=true and display winTile cleanly in the settlement showcase.
     winners.forEach((w, idx) => {
@@ -2579,7 +2630,8 @@
       titleTxt = hasWon[0] ? "🎉 娱乐局胡牌！" : "娱乐局结束";
     }
     document.getElementById("resultTitle").textContent = titleTxt;
-    document.getElementById("resultSub").textContent = `${hasWon.filter(Boolean).length} 家胡牌 · 剩余 ${wall.length} 张 · ${maxRounds === 0 ? `累计第 ${currentRound} 局` : `第 ${currentRound}/${maxRounds} 局`}`;
+    const nextDName = matchOver ? "下场重新定庄" : `${PLAYERS[nextDealer].name}（${nextDealerReason}）`;
+    document.getElementById("resultSub").textContent = `${hasWon.filter(Boolean).length} 家胡牌 · 剩余 ${wall.length} 张 · ${maxRounds === 0 ? `累计第 ${currentRound} 局` : `第 ${currentRound}/${maxRounds} 局`} · 下局庄家：${nextDName}`;
     document.getElementById("btnNext").textContent = matchOver ? "重新开赛" : "下一局";
 
     // Render all 4 players' final melds + hands cleanly in single horizontal rows
@@ -2669,6 +2721,11 @@
       }
       const sc = document.getElementById(`score-${p}`);
       if (sc) sc.textContent = scores[p];
+      const db = document.getElementById(`dealer-${p}`);
+      if (db) {
+        db.classList.toggle("show", p === dealer);
+        db.textContent = dealerStreak > 1 ? `庄·连${dealerStreak}` : "庄";
+      }
       const qb = document.getElementById(`que-${p}`);
       if (qb) {
         if (queSuits[p] >= 0) {
